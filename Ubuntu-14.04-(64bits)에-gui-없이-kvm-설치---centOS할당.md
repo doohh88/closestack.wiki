@@ -267,6 +267,31 @@ install 을 다시 했는데,
 
 
 * virsh 명령어들
-http://www.cyberciti.biz/faq/linux-kvm-stop-start-guest-virtual-machine/
-* vm 지우는 shell script http://grokbase.com/t/centos/centos/117bdnf9a7/deleting-a-kvm-virtual-machine-from-the-command-line
-*
+
+`http://www.cyberciti.biz/faq/linux-kvm-stop-start-guest-virtual-machine/`
+
+* vm 지우는 shell script 
+
+`http://grokbase.com/t/centos/centos/117bdnf9a7/deleting-a-kvm-virtual-machine-from-the-command-line`
+
+`#!/bin/bash`
+
+`# Removes all KVM virtual machines from this host`
+
+`# First destroy all running VMs`
+
+`for i in $(virsh -q list | awk '{ print  }'); do`
+
+`virsh destroy $i;`
+
+`virsh undefine $i;`
+
+`done;`
+
+`# Next we delete their virtual disk images`
+
+`rm -rf /var/lib/libvirt/images/*.img`
+
+* virsh에서 지우기 
+
+`sudo virsh --connect qemu:///system undefine vm_name`
