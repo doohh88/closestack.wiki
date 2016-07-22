@@ -20,49 +20,84 @@ http://www.cyberciti.biz/faq/how-to-install-kvm-on-ubuntu-linux-14-04/
 [ command 순서 ]
 
 ` 1. $ egrep -c '(vmx|svm)' /proc/cpuinfo`
+
  If 0 it means that your CPU doesn't support hardware virtualization.
+
  If 1 or more it does - but you still need to make sure that virtualization is enabled in the BIOS.
+
  라고 써있다. cpu가 가상화를 지원해주는지 안해주는지 보는 명령어. 나는 8이 출력되었으니 후자에 해당된다.
 
-> 2. $ kvm-ok
+
+` 2. $ kvm-ok`
+
  kvm이 가능한지 출력해주는 명령어. docu에서 보면 
+
  You may see a message like "KVM acceleration can/can NOT be used". This is misleading and only means if KVM is
+
  *currently* available (i.e. "turned on"), *not* if it is supported.
+
  라고 나와있는데 나는 can be used라고 나와있어서 걍 넘겼음. can NOT be used는 가상화는 되는데 kvm이 안된다는 거 같당.
 
-> 3. $ egrep -c ' lm ' /proc/cpuinfo
+
+` 3. $ egrep -c ' lm ' /proc/cpuinfo`
+
  cpu 비트수 확인 명령어인디 64비트를 추천한다고 합니다. 32비트에서는 32비트 vm만 가능한디 64비트에서는 32비트 64비트 둘다 된다네용.
+
  x86_64 indicates a running 64-bit kernel. 
+
  If you use see i386, i486, i586 or i686, you're running a 32-bit kernel.
+
  출력에 따른 결과는 이러하답니다.
 
-> 4. $ sudo apt-get install qemu-kvm libvirt-bin bridge-utils ubuntu-vm-builder
+
+` 4. $ sudo apt-get install qemu-kvm libvirt-bin bridge-utils ubuntu-vm-builder`
+
  처음에 bridge-utils에서 s빼먹고 왜 안되냐고 혼자 화내고 ubuntu-vm-builder도 설치 안했었는데
+
  뭔가 저거 설치한 이후로 된거 같은.... 이름만 봐도 매우 중요해 보이는데 3번사이트에서 저거 안알랴줌(부들)
 
-> 5. $ sudo virsh -c qemu:///system list
+
+` 5. $ sudo virsh -c qemu:///system list`
+
  이 명령어를 쓰면 잘 설치됐는지 알 수 있다고 한다. 올바른 출력은
+
   Id    Name                           State
+
 ----------------------------------------------------
+
  요래나온다. 이렇게 안나오고 permission denied나 뭐 이런게 뜨면 
+
  5-1. $ sudo chown root:libvirtd /dev/kvm
+
  5-2. $ rmmod kvm
+
  5-3. $ modprobe -a kvm
+
  root권한을 주고 module을 지웠다가 다시 실행하면 된대여.
 
->  6. $ sudo apt-get install virt-manager
+
+`  6. $ sudo apt-get install virt-manager`
+
  음... 이거는 gui로 사용하는 매니저라서... 깔지말지 하다가 그냥 괜히 안깔았다가 실패하기싫으니까 일단 깔아봄.
 
-이제 cent OS 해볼 차례
-> 7-1. $ cd /var/lib/libvirt/boot/
-> 7-2. $ sudo wget http://mirrors.kernel.org/centos/7/isos/x86_64/CentOS-7-x86_64-Minimal-1511.iso
- cent OS 이미지를 저기 디렉토리에 다운받는다
+
+ 이제 cent OS 해볼 차례
+
+` 7-1. $ cd /var/lib/libvirt/boot/`
+
+` 7-2. $ sudo wget http://mirrors.kernel.org/centos/7/isos/x86_64/CentOS-7-x86_64-Minimal-1511.iso`
+
+ cent OS 이미지를 저기 디렉토리에 다운받는다.
+
  ls 치면 
-suyeon@suyeon-pc:/var/lib/libvirt/boot$ sudo ls
-CentOS-7-x86_64-Minimal-1511.iso
+
+`suyeon@suyeon-pc:/var/lib/libvirt/boot$ sudo ls`
+`CentOS-7-x86_64-Minimal-1511.iso`
+
  요래됨. sudo 안치면 권한없대 ㅡㅡ 고작 ls가지구...ㅠ_ㅠ
 
-> 8. $ sudo virt-install \
+
+` 8. $ sudo virt-install \
 > --virt-type=kvm \
 > --name centos7 \
 > --ram 1024 \
@@ -72,7 +107,7 @@ CentOS-7-x86_64-Minimal-1511.iso
 > --cdrom=/var/lib/libvirt/boot/CentOS-7-x86_64-Minimal-1511.iso \
 > --network network=default,model=virtio \
 > --graphics vnc \
-> --disk path=/var/lib/libvirt/images/centos7.img,size=20,bus=virtio
+> --disk path=/var/lib/libvirt/images/centos7.img,size=20,bus=virtio `
 
  vm설치! 하면... 에러가 떴다... 저 명령어의 의미는 CentOS 7.x VM with 1GB RAM, 1 CPU core, and 20GB disk space 만드세요~
  에러는
