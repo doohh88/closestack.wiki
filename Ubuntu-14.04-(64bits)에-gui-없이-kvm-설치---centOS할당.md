@@ -145,9 +145,9 @@ http://www.cyberciti.biz/faq/how-to-install-kvm-on-ubuntu-linux-14-04/
 
 (docu에서는 14.04에서는 하지 말라고 했었음. 필요없어서 그런듯?)
 
-` suyeon@suyeon-pc:~$ sudo adduser `id -un` kvm`
+` suyeon@suyeon-pc:~$ sudo adduser ``id -un`` kvm`
 
- `Adding user `suyeon' to group `kvm' ...`
+ `Adding user ``suyeon' to group `kvm' ...`
 
  `Adding user suyeon to group kvm`
 
@@ -160,9 +160,9 @@ http://www.cyberciti.biz/faq/how-to-install-kvm-on-ubuntu-linux-14-04/
 
 다음에 위에서 말했던 ubuntu-vm-builder깔고 나서 그룹 봤더니 kvm과 libvirtd가 추가됨.
 
-` suyeon@suyeon-pc:~$ groups
+` suyeon@suyeon-pc:~$ groups`
 
-suyeon adm cdrom sudo dip plugdev lpadmin sambashare kvm libvirtd`
+`suyeon adm cdrom sudo dip plugdev lpadmin sambashare kvm libvirtd`
 
 그다음 재부팅 한다음에 virsh -c qemu:///system list로 리스트봤는데 centos가 없길래
 
