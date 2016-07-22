@@ -268,3 +268,5 @@ install 을 다시 했는데,
 
 * virsh 명령어들
 http://www.cyberciti.biz/faq/linux-kvm-stop-start-guest-virtual-machine/
+* vm 지우는 shell script http://grokbase.com/t/centos/centos/117bdnf9a7/deleting-a-kvm-virtual-machine-from-the-command-line
+*
