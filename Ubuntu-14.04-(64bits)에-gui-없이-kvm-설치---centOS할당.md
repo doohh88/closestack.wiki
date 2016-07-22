@@ -17,7 +17,7 @@ http://www.cyberciti.biz/faq/how-to-install-kvm-on-ubuntu-linux-14-04/
 안되다가 갑자기 돼버려서ㅠㅠ흡 일단은 로그를 남긴다.
 
 
-[ command 순서 ]
+[ command 순서 ] \ㅜn
 ` 1. $ egrep -c '(vmx|svm)' /proc/cpuinfo`
  If 0 it means that your CPU doesn't support hardware virtualization.
  If 1 or more it does - but you still need to make sure that virtualization is enabled in the BIOS.
