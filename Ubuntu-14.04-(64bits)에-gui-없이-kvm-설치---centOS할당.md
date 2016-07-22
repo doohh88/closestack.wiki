@@ -264,3 +264,7 @@ install 을 다시 했는데,
 
  `</network>`
 
+
+
+* virsh 명령어들
+http://www.cyberciti.biz/faq/linux-kvm-stop-start-guest-virtual-machine/
