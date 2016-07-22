@@ -3,12 +3,15 @@
 내가 참고한 사이트는 3개
 
 1. 제일 정석인 ubuntu document site
+
 https://help.ubuntu.com/community/KVM/Installation
 
 2. 제일 처음에 검색했던 건데 알고보니 gui써야돼서 보다 만거
+
 http://sharadchhetri.com/2014/10/09/install-kvm-kernel-based-virtual-machine-ubuntu-14-04-lts-desktop/
 
 3. 2번꺼 보다가 gui 안쓸라고 찾은
+
 http://www.cyberciti.biz/faq/how-to-install-kvm-on-ubuntu-linux-14-04/
 
 처음부터 제일 정석인 걸 봤으면 됐는데 그러지 않은 이유는
@@ -268,11 +271,11 @@ install 을 다시 했는데,
 
 * virsh 명령어들
 
-`http://www.cyberciti.biz/faq/linux-kvm-stop-start-guest-virtual-machine/`
+http://www.cyberciti.biz/faq/linux-kvm-stop-start-guest-virtual-machine/
 
 * vm 지우는 shell script 
 
-`http://grokbase.com/t/centos/centos/117bdnf9a7/deleting-a-kvm-virtual-machine-from-the-command-line`
+http://grokbase.com/t/centos/centos/117bdnf9a7/deleting-a-kvm-virtual-machine-from-the-command-line
 
 `#!/bin/bash`
 
