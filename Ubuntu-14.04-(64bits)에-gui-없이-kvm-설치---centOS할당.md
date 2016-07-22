@@ -61,17 +61,17 @@ http://www.cyberciti.biz/faq/how-to-install-kvm-on-ubuntu-linux-14-04/
 
  이 명령어를 쓰면 잘 설치됐는지 알 수 있다고 한다. 올바른 출력은
 
-  Id    Name                           State
+`  Id    Name                           State`
 
-----------------------------------------------------
+`----------------------------------------------------`
 
  요래나온다. 이렇게 안나오고 permission denied나 뭐 이런게 뜨면 
 
- 5-1. $ sudo chown root:libvirtd /dev/kvm
+` 5-1. $ sudo chown root:libvirtd /dev/kvm`
 
- 5-2. $ rmmod kvm
+ `5-2. $ rmmod kvm`
 
- 5-3. $ modprobe -a kvm
+ `5-3. $ modprobe -a kvm`
 
  root권한을 주고 module을 지웠다가 다시 실행하면 된대여.
 
@@ -97,93 +97,120 @@ http://www.cyberciti.biz/faq/how-to-install-kvm-on-ubuntu-linux-14-04/
  요래됨. sudo 안치면 권한없대 ㅡㅡ 고작 ls가지구...ㅠ_ㅠ
 
 
-` 8. $ sudo virt-install \
-> --virt-type=kvm \
-> --name centos7 \
-> --ram 1024 \
-> --vcpus=1 \
-> --os-variant=rhel7 \
-> --hvm \
-> --cdrom=/var/lib/libvirt/boot/CentOS-7-x86_64-Minimal-1511.iso \
-> --network network=default,model=virtio \
-> --graphics vnc \
-> --disk path=/var/lib/libvirt/images/centos7.img,size=20,bus=virtio `
+` 8. $ sudo virt-install \`
+`> --virt-type=kvm \`
+`> --name centos7 \`
+`> --ram 1024 \`
+`> --vcpus=1 \`
+`> --os-variant=rhel7 \`
+`> --hvm \`
+`> --cdrom=/var/lib/libvirt/boot/CentOS-7-x86_64-Minimal-1511.iso \`
+`> --network network=default,model=virtio \`
+`> --graphics vnc \`
+`> --disk path=/var/lib/libvirt/images/centos7.img,size=20,bus=virtio `
 
  vm설치! 하면... 에러가 떴다... 저 명령어의 의미는 CentOS 7.x VM with 1GB RAM, 1 CPU core, and 20GB disk space 만드세요~
  에러는
-> Starting install...
-> Allocating 'centos7.img'                                                                                                                                    |  20 GB     00:00     
-> ERROR    internal error: process exited while connecting to monitor: Could not access KVM kernel module: Permission denied
-> failed to initialize KVM: Permission denied
 
-> Domain installation does not appear to have been successful.
-> If it was, you can restart your domain by running:
->   virsh --connect qemu:///system start centos7
-> otherwise, please restart your installation.
 
-이렇게 났음. start centos해보라고 했었는데 저거 못읽고 뻘짓하다가 $ groups를 치면 나오는 유저에 kvm이 없어서 user를 추가함(docu에서는 14.04에서는 하지 말라고 했었음. 필요없어서 그런듯?)
+` Starting install...`
+ `Allocating 'centos7.img'     |  20 GB     00:00     `
+ `ERROR    internal error: process exited while connecting to monitor: Could not access KVM kernel module: Permission denied`
+ `failed to initialize KVM: Permission denied`
+` Domain installation does not appear to have been successful.`
+ `If it was, you can restart your domain by running:`
+  `virsh --connect qemu:///system start centos7`
+ `otherwise, please restart your installation.`
 
-> suyeon@suyeon-pc:~$ sudo adduser `id -un` kvm
-> Adding user `suyeon' to group `kvm' ...
-> Adding user suyeon to group kvm
-> Done.
-> suyeon@suyeon-pc:~$ sudo adduser `id -un` libvirtd
-> The user `suyeon' is already a member of `libvirtd'.
+이렇게 났음. start centos해보라고 했었는데 저거 못읽고 뻘짓하다가 $ groups를 치면 나오는 유저에 kvm이 없어서 user를 추가함
+
+(docu에서는 14.04에서는 하지 말라고 했었음. 필요없어서 그런듯?)
+
+` suyeon@suyeon-pc:~$ sudo adduser `id -un` kvm`
+ `Adding user `suyeon' to group `kvm' ...`
+ `Adding user suyeon to group kvm`
+ `Done.`
+ `suyeon@suyeon-pc:~$ sudo adduser `id -un` libvirtd`
+ `The user `suyeon' is already a member of `libvirtd'.`
+
 
 다음에 위에서 말했던 ubuntu-vm-builder깔고 나서 그룹 봤더니 kvm과 libvirtd가 추가됨.
-> suyeon@suyeon-pc:~$ groups
-> suyeon adm cdrom sudo dip plugdev lpadmin sambashare kvm libvirtd
+
+` suyeon@suyeon-pc:~$ groups`
+`suyeon adm cdrom sudo dip plugdev lpadmin sambashare kvm libvirtd`
 
 그다음 재부팅 한다음에 virsh -c qemu:///system list로 리스트봤는데 centos가 없길래
+
 install 을 다시 했는데, 
-> Domain installation still in progress. You can reconnect to 
-> the console to complete the installation process.
+
+` Domain installation still in progress. You can reconnect to `
+ `the console to complete the installation process.`
+
 이미 되어있댄다. (내가 말한 지혼자 돼버렸다는 부분)
 
 그래서 파이프 끊은다음에 다시 들어가서 확인했더니
-> suyeon@suyeon-pc:~$ virsh -c qemu:///system list
->  Id    Name                           State
-> ----------------------------------------------------
->  2     centos7                        running
+
+` suyeon@suyeon-pc:~$ virsh -c qemu:///system list`
+  `Id    Name                           State`
+ `----------------------------------------------------`
+  `2     centos7                        running`
+
 
 잘됨^^^^^^^ 아무래도 ubuntu-vm-builder를 안깐것이 문제였던걸로 생각함.
+
 정리가 안돼있지만 결론은 ubuntu-vm-builder를 처음부터 깔았으면 뻘짓을 덜하지 않았을까..생각!
 
 
+
+
+
+
 -------------- network ----------------
-> 1. $ sudo virsh net-list
+
+` 1. $ sudo virsh net-list`
+
  network list 를 보는 명령어
+
  결과는
->  Name                 State      Autostart     Persistent
-> ----------------------------------------------------------
->  default              active     yes           yes
+
+`  Name                 State      Autostart     Persistent`
+ `----------------------------------------------------------`
+  `default              active     yes           yes`
+
  요래나옴.
 
-> 2. $ sudo virsh net-info default
- net-info 네트워크이름 하면 그 정보를 보야줌
- 예를들면
-> Name:           default
-> UUID:           70149041-b718-4969-8bf7-4ef84a8edf36
-> Active:         yes
-> Persistent:     yes
-> Autostart:      yes
-> Bridge:         virbr0
 
-> 3. $ sudo virsh net-dumpxml default
+` 2. $ sudo virsh net-info default`
+
+ net-info 네트워크이름 하면 그 정보를 보야줌
+
+ 예를들면
+
+ ` Name:           default`
+ `UUID:           70149041-b718-4969-8bf7-4ef84a8edf36`
+ `Active:         yes`
+ `Persistent:     yes`
+ `Autostart:      yes`
+ `Bridge:         virbr0`
+
+
+` 3. $ sudo virsh net-dumpxml default`
+
  xml 포맷으로 보는...? 네트워크 잘 몰라서 ..모르겠지만 나중에 필요할거 같아서..
-> <network>
->   <name>default</name>
->   <uuid>70149041-b718-4969-8bf7-4ef84a8edf36</uuid>
->   <forward mode='nat'>
->     <nat>
->       <port start='1024' end='65535'/>
->     </nat>
->   </forward>
->   <bridge name='virbr0' stp='on' delay='0'/>
->   <ip address='192.168.122.1' netmask='255.255.255.0'>
->     <dhcp>
->       <range start='192.168.122.2' end='192.168.122.254'/>
->     </dhcp>
->   </ip>
-> </network>
+
+` <network>`
+   `<name>default</name>`
+   `<uuid>70149041-b718-4969-8bf7-4ef84a8edf36</uuid>`
+   `<forward mode='nat'>`
+     `<nat>`
+       `<port start='1024' end='65535'/>`
+     `</nat>`
+   `</forward>`
+   `<bridge name='virbr0' stp='on' delay='0'/>`
+   `<ip address='192.168.122.1' netmask='255.255.255.0'>`
+     `<dhcp>`
+       `<range start='192.168.122.2' end='192.168.122.254'/>`
+     `</dhcp>`
+   `</ip>`
+ `</network>`
 
