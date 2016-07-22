@@ -18,7 +18,7 @@ http://www.cyberciti.biz/faq/how-to-install-kvm-on-ubuntu-linux-14-04/
 
 
 [ command 순서 ]
-> 1. $ egrep -c '(vmx|svm)' /proc/cpuinfo
+` 1. $ egrep -c '(vmx|svm)' /proc/cpuinfo`
  If 0 it means that your CPU doesn't support hardware virtualization.
  If 1 or more it does - but you still need to make sure that virtualization is enabled in the BIOS.
  라고 써있다. cpu가 가상화를 지원해주는지 안해주는지 보는 명령어. 나는 8이 출력되었으니 후자에 해당된다.
