@@ -123,6 +123,8 @@ http://www.cyberciti.biz/faq/how-to-install-kvm-on-ubuntu-linux-14-04/
 
 `> --disk path=/var/lib/libvirt/images/centos7.img,size=20,bus=virtio `
 
+> -x "console=ttyS0"
+
 
  vm설치! 하면... 에러가 떴다... 저 명령어의 의미는 CentOS 7.x VM with 1GB RAM, 1 CPU core, and 20GB disk space 만드세요~
  에러는
