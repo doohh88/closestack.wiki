@@ -125,6 +125,9 @@ http://www.cyberciti.biz/faq/how-to-install-kvm-on-ubuntu-linux-14-04/
 
 > -x "console=ttyS0"
 
+*수정 console로 접근하는 명령어
+sudo virt-install --virt-type=kvm --name vm02 --ram 1024 --vcpus=1 --os-variant=rhel5 --hvm --graphics none --extra-args "console=ttyS0" --location /home/suyeon/iso/CentOS-7-x86_64-Minimal-1511.iso --disk path=/home/suyeon/images/vm02.img,size=20
+
 
  vm설치! 하면... 에러가 떴다... 저 명령어의 의미는 CentOS 7.x VM with 1GB RAM, 1 CPU core, and 20GB disk space 만드세요~
  에러는
