@@ -1,8 +1,10 @@
 sudo vmbuilder kvm ubuntu -o --suite precise --flavour virtual --arch i386 --ip 211.189.20.167 --gw 211.189.20.1 --dns 8.8.8.8 --hostname vm01 --bridge br0 --pass password --removepkg=cron --addpkg openssh-server --libvirt qemu:///system
 
+*설치과정
 https://www.youtube.com/watch?v=x56qS08NDGc
 
-
+*vmbuilder options docs
+http://manpages.ubuntu.com/manpages/wily/man1/vmbuilder.1.html
 
 
 ----virt-install 사용 (console로 install 진행)
