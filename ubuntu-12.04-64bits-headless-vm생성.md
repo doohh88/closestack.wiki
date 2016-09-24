@@ -52,3 +52,6 @@ http://manpages.ubuntu.com/manpages/wily/man1/vmbuilder.1.html
 
 
 sudo virt-install --name newVM02 --vcpus 1 --ram=512 --hvm --graphics none --location /home/suyeon/iso/CentOS-6.8-x86_64-minimal.iso --os-variant=virtio26 --disk=/home/suyeon/images/newVM02.img,size=20 --network bridge=br0 --extra-args “ks=/home/suyeon/centos6.ks,console=ttyS0” 
+
+
+https://linux.die.net/man/1/virt-install
