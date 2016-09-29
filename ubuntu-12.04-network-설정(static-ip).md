@@ -6,8 +6,6 @@ sudo apt-get remove -y --purge network-manager
 
 auto lo
 
-#iface lo inet loopback
-
 auto eth0
 
 iface eth0 inet static
