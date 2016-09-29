@@ -30,10 +30,15 @@ lxd 초기설정
 * Name of the new ZFS pool: lxd-loop 
 * Would you like to use an existing block device (yes/no)? no //loopback device 사용
 * Size in GB of the new loop device (1GB minimum): 100 //총용량
+* Would you like LXD to be available over the network (yes/no) [default=no]? no
+* Would you like stale cached images to be updated automatically? (yes/no) [default=yes]? yes
+* Do you want to configure the LXD bridge (yes/no) [default=yes]? yes
+
 
 설정 화면
-* bridge network -> no
-* ip -> no
+* Would you like to setup a network bridge for LXD conttainers now? -> no
+* Do you want to use an existing bridge? -> yes
+* Bridge interface name: -> br0
 
 ***
 Container 생성
