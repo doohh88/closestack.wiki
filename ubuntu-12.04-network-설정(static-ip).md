@@ -22,3 +22,5 @@ iface eth0 inet static
 
 sudo /etc/init.d/networking restart
 
+또는 재부팅 sudo reboot
+
