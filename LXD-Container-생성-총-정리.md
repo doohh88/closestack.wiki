@@ -1,25 +1,25 @@
-# bridge Network 구성
+### bridge Network 구성
 sudo apt-get install bridge-utils
 ./worker-bridge.sh
 
-# zfs fileSystem 설치
+### zfs fileSystem 설치
 apt-add-repository --yes ppa:zfs-native/stable
 apt-get update
 apt-get install ubuntu-zfs
 
-# lxd 설치
+### lxd 설치
 sudo add-apt-repository ppa:ubuntu-lxc/lxd-stable
 sudo apt-get update
 sudo apt-get install lxd
 
-# lxd 완전삭제
+### lxd 완전삭제
 sudo apt-get purge --auto-remove lxd
 sudo apt-get purge --auto-remove lxc
 sudo deluser --remove-home lxd
 sudo groupdel lxd
 sudo rm -rf /var/lib/lxc
 
-# lxd 초기설정
+### lxd 초기설정
 sudo lxd init
 Name of the storage backend to use (dir or zfs): zfs 
 Create a new ZFS pool (yes/no)? yes 
@@ -30,7 +30,7 @@ Size in GB of the new loop device (1GB minimum): 100 //총용량
 bridge network -> no
 ip -> no
 
-# Container 생성
+### Container 생성
 -생성
 lxc launch ubuntu: container_name
 -cpu
@@ -40,11 +40,11 @@ lxc config set container_name limits.memory 2GB
 -disk : disk configuration 사용하려면 zfs filesystem 이 설치되어있어야 함.
 lxc config device set container_name root size 20GB
 
-# Container 삭제
+### Container 삭제
 lxc delete container_name
 lxc delete container_name --force
 
-# Container 시작 & 멈충
+### Container 시작 & 멈충
 lxc start container_name
 lxc stop container_name
 
