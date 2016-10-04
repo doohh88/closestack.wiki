@@ -1,10 +1,10 @@
 install
 
-lang en_GB.UTF-8
+lang en_US
 
 keyboard us
 
-timezone Australia/Melbourne
+timezone Asia/Seoul
 
 auth --useshadow --enablemd5
 
